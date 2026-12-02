@@ -1,6 +1,7 @@
 allowBuilds:
   esbuild: true
 overrides:
-  '@fastify/static>glob': 14.0.2
-  'glob>minimatch': 11.0.1
-  'minimatch@10': 11.0.1
+  '@fastify/static>glob': 14.0.6
+  'glob>minimatch': 11.0.10
+  'minimatch@10': 11.0.10
+  'cross-spawn@>=7 <7.1.2': 7.1.2
