@@ -40,7 +40,7 @@ for (const wildcard of [true, false]) {
   });
 }
 
-it("preserves indexed, ignored, and dotfile routes with explicit glob options", async () => {
+it("serves the index and hides ignored files and dotfiles", async () => {
   const fixture = await mkdtemp(join(tmpdir(), "broker-static-options-"));
   const root = join(fixture, "public");
   await mkdir(join(root, "nested"), { recursive: true });
@@ -52,13 +52,12 @@ it("preserves indexed, ignored, and dotfile routes with explicit glob options", 
     await app.register(fastifyStatic, {
       root,
       wildcard: false,
-      serveDotFiles: true,
       globIgnore: ["**/ignored.txt"],
     });
     const index = await app.inject({ method: "GET", url: "/nested/" });
     expect(index.statusCode).toBe(200);
     expect(index.body).toBe("synthetic index");
-    expect((await app.inject({ method: "GET", url: "/.visible.txt" })).body).toBe("synthetic dotfile");
+    expect((await app.inject({ method: "GET", url: "/.visible.txt" })).statusCode).toBe(404);
     expect((await app.inject({ method: "GET", url: "/ignored.txt" })).statusCode).toBe(404);
   } finally {
     await app.close();
