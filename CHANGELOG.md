@@ -1,5 +1,9 @@
 # Release notes
 
+## 1.0.3
+
+- Show access grants and revocation controls in Approvals and explain what is required to connect a real account.
+
 ## 1.0.2
 
 - Deliver the previously unreleased Node 26 support, Node 24 declaration and vault/backup compatibility checks, request-state UI recovery and polling/rate-limit regressions. Node 24.19+ within 24.x remains supported; Node 26 requires 26.13.1+ within 26.x. Migration 001, vault and backup formats, and the six-tool interface are unchanged.
