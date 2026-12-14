@@ -90,7 +90,7 @@ pnpm start
 6. Set **Earliest invoice date** to `2026-01-01` and **Latest invoice date** to `2026-12-31`. These are invoice coverage dates, not grant start/expiry times. Leave **Session approval** at **Ask me each time** to exercise approval.
 7. Run the [MCP example](MCP.md#run-without-an-ai-model), approving the exact request in **Approvals** while the client waits. Success means two synthetic records are returned and the session is closed.
 
-Revoke the grant and run the client again to confirm it no longer has authorized access. Previously returned information cannot be recalled.
+In **Approvals → Access grants**, check the agent and account, choose **Revoke grant**, confirm, then run the client again to confirm it no longer has authorized access. Previously returned information cannot be recalled.
 
 The fixture-init command refuses to overwrite an existing fixture user file. Reuse the existing file or deliberately back it up and remove it before generating another. Never put real credentials in the fixture portal.
 

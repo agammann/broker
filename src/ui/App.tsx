@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { api, type Snapshot, when } from "./api.js";
 import { Auth } from "./Auth.js";
 import { Accounts, type Run } from "./Accounts.js";
-import { Agents } from "./Agents.js";
+import { AccessGrants, Agents } from "./Agents.js";
 import { Maintenance } from "./Maintenance.js";
 import { Empty, Panel } from "./primitives.js";
 const pages = [
@@ -385,7 +385,12 @@ export function App() {
           <Agents state={state} run={run} busy={busy} />
         )}
         {page === "Approvals" && (
+          <>
           <Panel title="Session approvals">
+            <p className="pad">
+              Approval applies to one request. To stop affected tasks and prevent
+              future use of a grant, choose Revoke grant below and confirm.
+            </p>
             {!state.approvals.length ? (
               <Empty title="No requests waiting for approval">
                 Requests needing your decision will appear here.
@@ -433,6 +438,8 @@ export function App() {
               ))
             )}
           </Panel>
+          <AccessGrants state={state} run={run} busy={busy} />
+          </>
         )}
         {page === "Sessions" && (
           <Panel title="Broker-controlled sessions">

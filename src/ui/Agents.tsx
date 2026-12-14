@@ -256,6 +256,17 @@ export function Agents({
           </Form>
         </div>
       </Panel>
+      <AccessGrants state={state} run={run} busy={busy} />
+    </>
+  );
+}
+
+export function AccessGrants({ state, run, busy }: {
+  state: Snapshot;
+  run: Run;
+  busy: boolean;
+}) {
+  return (
       <Panel title="Access grants">
         {!state.grants.length ? (
           <Empty title="No permissions granted">
@@ -333,6 +344,5 @@ export function Agents({
           </div>
         )}
       </Panel>
-    </>
   );
 }

@@ -88,6 +88,11 @@ test("fresh installation: private setup, dashboard, unlock, enroll, verify, gran
   await expect(
     page.getByRole("button", { name: "Revoke grant" }),
   ).toBeVisible();
+  await page.getByRole("button", { name: "Approvals", exact: true }).click();
+  const revoke = page.getByRole("button", { name: "Revoke grant" });
+  page.once("dialog", (d) => d.dismiss());
+  await revoke.click();
+  await expect(revoke).toBeEnabled();
   page.once("dialog", (d) => d.accept());
   await page.getByRole("button", { name: "Revoke grant" }).click();
   await expect(

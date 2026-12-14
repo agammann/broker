@@ -8,6 +8,12 @@ Broker is a service you run yourself to give AI agents narrowly scoped account a
 
 **Version 1.0.2: a self-hosted account-access service for a single owner.** Run the complete owner, vault, policy and MCP workflow against the bundled synthetic invoice portal, then build a separately verified adapter for your own integration. Only that bundled portal is implemented. The public website is a fictional browser simulation maintained separately; it does not host private vaults.
 
+## From the sample to a real account
+
+The public sample uses fictional invoices. It cannot connect a real account. For a local walkthrough, use the [bundled test portal](docs/INSTALL.md#try-the-bundled-test-portal) with fixture credentials only.
+
+Before using real data, you need an owner-controlled installation isolated from agents, permission to access the specific portal and a separately implemented adapter. [Review the integration prerequisites](docs/ADAPTERS.md#add-a-real-integration) with the portal owner, starting with scoped API or delegated access. Keep unattended access disabled until the adapter and account identity have been verified. No real adapter ships with Broker.
+
 ## Start here
 
 | You want to…                                       | Start with…                                                                          |

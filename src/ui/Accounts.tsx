@@ -31,14 +31,15 @@ export function Accounts({
       >
         <div className="pad">
           <p>
-            Enter credentials privately. The authenticator secret must already
-            be enrolled at the destination.
+            <strong>Before connecting a real account</strong>, you need an
+            owner-controlled installation, permission from the portal owner
+            and a verified adapter for that portal. The sample cannot connect
+            real accounts. Use only fictional credentials with the test portal.
           </p>
           {!state.adapters.length ? (
             <p className="notice">
-              No real portal adapter is installed. Choose a portal for
-              integration. The bundled test portal can be enabled using the
-              development instructions.
+              No adapter is enabled. See docs/INSTALL.md for the bundled
+              test portal and docs/ADAPTERS.md for real integration prerequisites.
             </p>
           ) : (
             <Form
@@ -60,6 +61,10 @@ export function Accounts({
                 }, "Credentials encrypted. Test the connection to verify account identity.")
               }
             >
+              <p>
+                Enter credentials privately. The authenticator secret must
+                already be enrolled at the destination.
+              </p>
               <div className="form-grid">
                 <Field name="label" label="Account label" />
                 <Select name="adapter" label="Installed adapter">
