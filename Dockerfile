@@ -29,7 +29,7 @@ COPY --from=build /app/package.json ./package.json
 USER node
 CMD ["node", "dist/server/gateway.js"]
 
-FROM caddy@sha256:4851e54a46b206517c574821bb5cc67f170d2156041e9fbc4c9193b45e84a75b AS ingress
+FROM caddy@sha256:ba5419d52b77fc3e52d78418342ed27f009d9d36dbae790d12a5dfbbde1b4ab7 AS ingress
 # Ports 4310/4311 need no low-port capability. Remove the inherited file
 # capability so exec succeeds with cap_drop ALL and no-new-privileges.
 RUN setcap -r /usr/bin/caddy
