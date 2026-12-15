@@ -1,5 +1,7 @@
 # Broker documentation
 
+**[See the saved invoice result and how to revoke access](saved-result.md)** · Read-only, no setup or replay required.
+
 [Repository overview](../README.md) · [Public website](https://broker-access.alx21.chatgpt.site/)
 
 Start with installation, then the bundled test portal and MCP example. The website demo is fictional; the installed application exercises the actual bundled portal with synthetic data. Real external services are not yet supported.

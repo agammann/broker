@@ -1,6 +1,6 @@
 import { it, expect } from "vitest";
 import { randomUUID } from "node:crypto";
-import { mkdtempSync, writeFileSync, rmSync } from "node:fs";
+import { mkdtempSync, readFileSync, writeFileSync, rmSync } from "node:fs";
 import { resolve } from "node:path";
 import { tmpdir } from "node:os";
 import { setTimeout as delay } from "node:timers/promises";
@@ -12,7 +12,7 @@ import { internalServer } from "../src/server/http.js";
 import { gateway } from "../src/server/gateway.js";
 import { parseTotp, codeAt } from "../src/core/totp.js";
 import { token } from "../src/core/crypto.js";
-import { setup, fixture } from "./helpers.js";
+import { setup, fixture, invoiceQuery } from "./helpers.js";
 it.each(["", "/"])(
   "real stdio MCP client authenticates through gateway, Chromium, password + TOTP and retrieves only authorized invoice fields (gateway suffix %j)",
   async (suffix) => {
@@ -25,7 +25,8 @@ it.each(["", "/"])(
     ]);
     await portal.listen({ host: "127.0.0.1", port: 0 });
     const adapter = new TestPortalAdapter(portal.listeningOrigin);
-    const { b, agent, account } = await setup(false, adapter);
+    const requiresApproval = suffix === "";
+    const { b, agent, account } = await setup(requiresApproval, adapter);
     const key = token(),
       internal = await internalServer(b, key);
     await internal.listen({ host: "127.0.0.1", port: 0 });
@@ -84,11 +85,26 @@ it.each(["", "/"])(
         reason: "MCP regression fixture only",
         idempotency_key: randomUUID(),
       });
+      if (requiresApproval) {
+        expect(r.status).toBe("pending_approval");
+        await b.approve(String(r.request_id), true);
+        r = await call("broker.get_request", { request_id: r.request_id });
+      }
       for (let i = 0; i < 120 && r.status === "authenticating"; i++) {
         await delay(500);
         r = await call("broker.get_request", { request_id: r.request_id });
       }
       expect(r.status, JSON.stringify(r)).toBe("ready");
+      if (requiresApproval) {
+        const guide = readFileSync("docs/saved-result.md", "utf8");
+        const saved = guide.match(/```json\s+([\s\S]*?)```/);
+        expect(saved, "Saved invoice result").toBeTruthy();
+        const result = await call(
+          "broker.read_invoices",
+          invoiceQuery(String(r.session_id)),
+        );
+        expect(result).toStrictEqual(JSON.parse(saved![1]));
+      }
       const data = await call("broker.read_invoices", {
         session_id: r.session_id,
         from: "2026-01-01",
