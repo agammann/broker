@@ -4,7 +4,7 @@
 
 **[See the saved invoice result and how to revoke access](docs/saved-result.md)** · Read-only, no setup or replay required.
 
-[Website and interactive sample](https://broker-access.alx21.chatgpt.site/) · [Installation](docs/INSTALL.md) · [Documentation](docs/README.md)
+**[Fictional demo](https://broker-access.alx21.chatgpt.site/) · No private vaults on this site** · [Self-hosted v1.0.3](https://github.com/agammann/broker/releases/tag/v1.0.3) · [Installation](docs/INSTALL.md) · [Documentation](docs/README.md)
 
 Broker is a service you run yourself to give AI agents narrowly scoped account access. You enroll credentials privately and choose the allowed operation. Broker checks permission, handles authentication and the browser session, and returns structured invoice records through MCP.
 
