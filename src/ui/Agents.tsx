@@ -16,7 +16,8 @@ export function Agents({
   busy: boolean;
 }) {
   const [credential, setCredential] = useState("");
-  const future = localDateTime(new Date(Date.now() + 7 * 86400000));
+  const now = Date.now();
+  const future = localDateTime(new Date(now + 7 * 86400000));
   return (
     <>
       <Panel title="Register an agent">
@@ -107,14 +108,14 @@ export function Agents({
                     <td>
                       {a.revoked
                         ? "Revoked"
-                        : a.expires < Date.now()
+                        : a.expires <= now
                           ? "Expired"
                           : "Active"}
                     </td>
                     <td>
                       <button
                         className="secondary"
-                        disabled={busy}
+                        disabled={busy || a.expires <= now}
                         onClick={() => {
                           if (
                             confirm(
@@ -184,7 +185,7 @@ export function Agents({
               <Select name="agent_id" label="Agent">
                 <option value="">Choose an agent</option>
                 {state.agents
-                  .filter((a) => !a.revoked && a.expires > Date.now())
+                  .filter((a) => !a.revoked && a.expires > now)
                   .map((a) => (
                     <option value={a.id} key={a.id}>
                       {a.label}
