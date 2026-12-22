@@ -1,5 +1,9 @@
 # Release notes
 
+## 1.0.4
+
+- At the exact expiration time, the dashboard marks the agent expired and disables credential rotation.
+
 ## 1.0.3
 
 - Show access grants and revocation controls in Approvals and explain what is required to connect a real account.

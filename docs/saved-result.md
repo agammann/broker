@@ -12,13 +12,13 @@ Those are all the fields shown to the assistant. No account was connected. Openi
 ## How to revoke access
 
 - **In the simulation**, choose **Revoke access**, then **Try another invoice read**. The new read is blocked. The two rows above stay visible.
-- **In the [Broker v1.0.3](https://github.com/agammann/broker/releases/tag/v1.0.3) owner dashboard**, open **Approvals** → **Access grants**. Match the agent, account and invoice dates. Choose **Revoke grant**, confirm and check for **Revoked**.
+- **In the [Broker v1.0.4](https://github.com/agammann/broker/releases/tag/v1.0.4) owner dashboard**, open **Approvals** → **Access grants**. Match the agent, account and invoice dates. Choose **Revoke grant**, confirm and check for **Revoked**.
 
 Revocation stops active sessions and future reads under that grant. It cannot recall records already delivered. Closing a session alone leaves the grant in place.
 
 ## What the installed client receives
 
-The website is a separate simulation. Broker v1.0.3 ships a [synthetic test portal](INSTALL.md#try-the-bundled-test-portal) with its own invoices. After **Approve once**, the [MCP example](MCP.md#run-without-an-ai-model) reads January 1 through December 31, 2026 (page 1, up to 25 records). Here is the complete `broker.read_invoices` result for that read.
+The website is a separate simulation. Broker v1.0.4 ships a [synthetic test portal](INSTALL.md#try-the-bundled-test-portal) with its own invoices. After **Approve once**, the [MCP example](MCP.md#run-without-an-ai-model) reads January 1 through December 31, 2026 (page 1, up to 25 records). Here is the complete `broker.read_invoices` result for that read.
 
 ```json
 {
